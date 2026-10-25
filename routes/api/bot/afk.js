@@ -168,7 +168,7 @@ module.exports = (function () {
 
 		await AFK.update(check.ID, { Active: false });
 		await sb.Got.get("Supibot")({
-			url: "afk/reloadSpecific",
+			url: "afk/unsetSpecific",
 			searchParams: {
 				ID: check.ID
 			}
