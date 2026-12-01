@@ -541,6 +541,11 @@ Router.get("/syndication/:username", async (req, res) => {
 	const { username } = req.params;
 	const { includeReplies } = req.query;
 
+	if (!req.headers["user-agent"].startsWith("Supibot/2.2")) {
+		// temporary measure
+		return res.redirect(`/api/twitter/timeline/${username}`);
+	}
+
 	const response = await sb.Got.get("FakeAgent")({
 		url: `https://syndication.twitter.com/srv/timeline-profile/screen-name/${username}`,
 		searchParams: {
