@@ -553,6 +553,7 @@ Router.get("/syndication/:username", async (req, res) => {
 	});
 
 	if (!response.ok) {
+		console.warn("Twitter API failed", response.statusCode, response.body);
 		return WebUtils.apiFail(res, 503, "Twitter API failed");
 	}
 
