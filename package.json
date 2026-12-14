@@ -12,6 +12,7 @@
     "express-mysql-session": "^3.0.3",
     "express-rate-limit": "^8.3.2",
     "express-session": "^1.19.0",
+    "http-proxy-middleware": "^4.2.2",
     "memorystore": "^1.6.7",
     "passport": "^0.7.0",
     "passport-oauth": "latest",

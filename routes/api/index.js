@@ -1,9 +1,9 @@
 const Express = require("express");
 const RateLimiter = require("express-rate-limit");
-const Router = Express.Router();
-
+const { createProxyMiddleware } = require("http-proxy-middleware");
 const WebUtils = require("../../utils/webutils.js");
 
+const Router = Express.Router();
 const subroutes = [
 	["bot", "bot"],
 	["bot-program", "bot-program"],
@@ -115,6 +115,14 @@ module.exports = (function () {
 		}
 	});
 	// eslint-enable no-unused-vars
+
+	const mcpMiddleware = process.env.MCP_MIDDLEWARE;
+	if (mcpMiddleware) {
+		Router.use("/mcp", createProxyMiddleware({
+			target: mcpMiddleware,
+			changeOrigin: true
+		}));
+	}
 
 	Router.all("/{*splat}", (req, res) => WebUtils.apiFail(res, 404, "Not found"));
 
