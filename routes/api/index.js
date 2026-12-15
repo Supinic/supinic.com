@@ -1,6 +1,6 @@
 const Express = require("express");
 const RateLimiter = require("express-rate-limit");
-const { createProxyMiddleware } = require("http-proxy-middleware");
+const { createProxyMiddleware, fixRequestBody } = require("http-proxy-middleware");
 const WebUtils = require("../../utils/webutils.js");
 
 const Router = Express.Router();
@@ -120,7 +120,10 @@ module.exports = (function () {
 	if (mcpMiddleware) {
 		Router.use("/mcp", createProxyMiddleware({
 			target: mcpMiddleware,
-			changeOrigin: true
+			changeOrigin: true,
+			on: {
+				proxyReq: fixRequestBody
+			}
 		}));
 	}
 
